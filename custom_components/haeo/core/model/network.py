@@ -14,6 +14,7 @@ from .element import Element, NetworkElement
 from .elements import ELEMENTS, ModelElementConfig
 from .elements.battery import Battery, BatteryElementConfig
 from .elements.connection import Connection, ConnectionElementConfig, ConnectionOutputName
+from .elements.deferrable_load import DeferrableLoad, DeferrableLoadElementConfig
 from .elements.node import Node, NodeElementConfig
 from .elements.policy_pricing import PolicyPricing, PolicyPricingElementConfig
 from .reactive.decorators import clear_ranging_cache
@@ -187,6 +188,9 @@ class Network:
 
     @overload
     def add(self, element_config: PolicyPricingElementConfig) -> PolicyPricing: ...
+
+    @overload
+    def add(self, element_config: DeferrableLoadElementConfig) -> DeferrableLoad: ...
 
     def add(self, element_config: ModelElementConfig) -> Element[Any]:
         """Add a new element to the network.
