@@ -30,7 +30,7 @@ def highs_sequence(h: Highs, name: str, length: int) -> tuple[list[highs_var], H
 
 
 # Import modules after defining utilities to avoid circular imports
-from . import battery, connection, connection_segments, node, segments  # noqa: E402 (must import after utility functions are defined)
+from . import battery, connection, connection_segments, deferrable_load, node, segments  # noqa: E402 (must import after utility functions are defined)
 
 
 def _aggregate_element_cases() -> list[ElementTestCase]:
@@ -38,6 +38,7 @@ def _aggregate_element_cases() -> list[ElementTestCase]:
     return [
         *battery.VALID_CASES,
         *node.VALID_CASES,
+        *deferrable_load.VALID_CASES,
     ]
 
 
@@ -53,6 +54,7 @@ def _aggregate_invalid_element_cases() -> list[ElementTestCase]:
     return [
         *battery.INVALID_CASES,
         *node.INVALID_CASES,
+        *deferrable_load.INVALID_CASES,
     ]
 
 
